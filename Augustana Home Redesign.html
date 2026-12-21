@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augustana College – Home (redesign concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (Augustana brand) ============ */
+:root{
+  --navy:#00437B;        /* primary */
+  --navy-900:#002B50;
+  --blue:#0067B9;        /* links / secondary */
+  --gold:#FFDD00;        /* accent */
+  --sky:#C3D7EE;         /* light blue */
+  --sky-50:#EEF4FB;
+  --purple:#865E9C;
+  --slate:#2E3F64;
+  --cream:#FFF7D6;       /* gold tint section bg */
+  --ink:#1E2A38;
+  --text:#333333;
+  --muted:#5F6062;
+  --white:#FFFFFF;
+
+  --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body:"Montserrat", system-ui, sans-serif;
+  --serif:"Playfair Display", Georgia, serif;
+
+  --container:1620px;
+  --r-sm:8px; --r-lg:16px; --r-xl:24px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 10px 30px rgba(0,43,80,.10), 0 2px 6px rgba(0,43,80,.06);
+  --shadow-lg:0 24px 60px rgba(0,43,80,.20);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--white);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-width:1280px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none}
+.container{width:min(var(--container), calc(100% - 96px));margin-inline:auto}
+.display{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:.5px;color:var(--navy)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;padding:6px 12px;border-radius:4px;background:var(--sky);color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:var(--r-sm);font-weight:700;z-index:999;transition:top .2s}
+.skip:focus{top:12px}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:16px;padding:15px 28px;border-radius:var(--r-sm);transition:background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);position:relative;overflow:hidden;isolation:isolate}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn:hover{transform:translateY(-2px)}
+.btn--navy{background:var(--navy);color:#fff}
+.btn--navy:hover{background:var(--navy-900);box-shadow:0 10px 24px rgba(0,67,123,.35)}
+.btn--gold{background:var(--gold);color:var(--navy)}
+.btn--gold:hover{box-shadow:0 10px 24px rgba(255,221,0,.45)}
+.btn--ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn--ghost:hover{background:var(--navy);color:#fff}
+.btn--block{width:100%;justify-content:center}
+/* sliding fill effect */
+.btn--fill::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .35s var(--ease);z-index:-1}
+.btn--fill:hover::before{transform:translateX(0)}
+.btn--fill:hover{color:var(--navy)}
+
+.circle-arrow{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;transition:transform .35s var(--ease), background .3s, color .3s, border-color .3s;flex:none}
+.circle-arrow svg{width:22px;height:22px;transition:transform .35s var(--ease)}
+
+/* ============ HEADER ============ */
+.utility{background:var(--navy);color:#fff;font-size:13px}
+.utility .container{display:flex;justify-content:space-between;align-items:center;height:44px}
+.utility nav{display:flex;gap:26px}
+.utility a{opacity:.9;position:relative;transition:opacity .2s}
+.utility a:hover{opacity:1}
+.utility a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.utility a:hover::after{transform:scaleX(1)}
+.utility .give{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--gold)}
+
+header.main{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E4EBF3;transition:box-shadow .3s}
+header.main.scrolled{box-shadow:0 6px 24px rgba(0,43,80,.10)}
+header.main .container{display:flex;align-items:center;justify-content:space-between;height:108px;transition:height .3s var(--ease)}
+header.main.scrolled .container{height:84px}
+.logo img{height:64px;width:auto;transition:height .3s var(--ease)}
+header.main.scrolled .logo img{height:52px}
+.primary{display:flex;align-items:center;gap:4px}
+.primary > li{list-style:none;position:static}
+.primary > li > a{display:flex;align-items:center;gap:6px;padding:12px 16px;font-weight:600;font-size:16px;color:var(--navy);border-radius:var(--r-sm);transition:background .2s,color .2s}
+.primary > li > a svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.primary > li:hover > a,.primary > li:focus-within > a{background:var(--sky-50)}
+.primary > li:hover > a svg,.primary > li:focus-within > a svg{transform:rotate(180deg)}
+.header-cta{display:flex;gap:12px;align-items:center}
+.search-btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:14px 22px;border-radius:var(--r-sm);font-weight:700;transition:background .2s, transform .2s}
+.search-btn:hover{background:var(--blue);transform:translateY(-2px)}
+.search-btn svg{width:18px;height:18px}
+
+/* mega menu */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--sky-50);border-top:1px solid #DCE7F3;box-shadow:0 30px 60px rgba(0,43,80,.12);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s}
+.primary > li:hover .mega,.primary > li:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega .container{display:grid;grid-template-columns:1.25fr 1fr 420px;gap:64px;padding:48px 0 56px}
+.mega h4{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.mega .in-section{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px}
+.mega .in-section a{display:flex;align-items:center;gap:16px;padding:10px 0;color:var(--navy);font-weight:600}
+.mega .in-section .circle-arrow{width:40px;height:40px;border-width:1.5px}
+.mega .in-section .circle-arrow svg{width:18px;height:18px}
+.mega .in-section a:hover .circle-arrow{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mega .in-section a:hover .circle-arrow svg{transform:translateX(3px)}
+.mega .other{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.mega .other a{color:var(--navy);font-size:15px;background-image:linear-gradient(var(--gold),var(--gold));background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s var(--ease)}
+.mega .other a:hover{background-size:100% 2px}
+.mega .promo{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:240px;color:#fff;display:flex;align-items:flex-end;padding:28px}
+.mega .promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.mega .promo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,43,80,0) 30%,rgba(0,43,80,.9))}
+.mega .promo:hover img{transform:scale(1.06)}
+.mega .promo span{position:relative;z-index:1;font-family:var(--display);font-size:38px;font-weight:900;text-transform:uppercase;line-height:.9}
+
+/* ============ HERO ============ */
+.hero{position:relative;height:880px;overflow:hidden;background:var(--navy-900)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,27,52,.55) 0%,rgba(0,27,52,.1) 45%,rgba(0,27,52,0) 100%)}
+.hero .container{position:relative;z-index:2;height:100%}
+.search-card{position:absolute;left:0;bottom:120px;width:640px;background:#fff;border-radius:0 var(--r-xl) var(--r-xl) var(--r-xl);padding:64px 64px 52px;box-shadow:var(--shadow-lg)}
+.search-card .display{font-size:124px;margin-bottom:36px}
+.search-card .display em{font-style:normal;color:var(--blue)}
+.search-field{position:relative;margin-bottom:16px}
+.search-field svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.search-field input{width:100%;height:62px;border:2px solid #D5DEE8;border-radius:var(--r-sm);padding:0 20px 0 54px;font:500 17px var(--body);color:var(--ink);transition:border-color .2s, box-shadow .2s}
+.search-field input:hover{border-color:var(--blue)}
+.search-field input:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px rgba(0,103,185,.18)}
+.search-card .btn--block{height:62px;font-size:17px}
+.browse{display:inline-flex;align-items:center;gap:16px;margin-top:28px;font-weight:600;color:var(--navy)}
+.browse .circle-arrow{width:44px;height:44px;border-width:1.5px}
+.browse:hover .circle-arrow{background:var(--navy);color:#fff;transform:rotate(-45deg)}
+.hero-promos{position:absolute;right:0;bottom:120px;display:flex;flex-direction:column;gap:20px;width:400px}
+.promo-card{display:block;border-radius:var(--r-lg);padding:32px 32px 28px;background:rgba(255,255,255,.96);color:var(--navy);box-shadow:var(--shadow);transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s}
+.promo-card .k{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+.promo-card h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:40px;line-height:.92;margin:10px 0 18px}
+.promo-card .row{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.promo-card .circle-arrow{width:44px;height:44px;border-width:1.5px}
+.promo-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.promo-card:hover .circle-arrow{background:var(--navy);color:#fff;border-color:var(--navy)}
+.promo-card:hover .circle-arrow svg{transform:translateX(3px)}
+.promo-card--gold{background:var(--gold)}
+.promo-card--gold .k{color:var(--navy)}
+.promo-card--gold:hover .circle-arrow{background:var(--navy);color:var(--gold)}
+.pause{position:absolute;right:48px;top:40px;z-index:3;display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;background:rgba(0,27,52,.45);padding:10px 16px;border-radius:999px;backdrop-filter:blur(6px);transition:background .2s}
+.pause:hover{background:rgba(0,27,52,.75)}
+.pause svg{width:14px;height:14px}
+
+/* quick actions under hero */
+.quick{background:var(--navy)}
+.quick .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.quick a{display:flex;align-items:center;justify-content:space-between;padding:34px 36px;color:#fff;font-family:var(--display);font-weight:900;font-size:40px;text-transform:uppercase;letter-spacing:1px;border-right:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden;transition:color .3s}
+.quick a:first-child{border-left:1px solid rgba(255,255,255,.14)}
+.quick a::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .4s var(--ease);z-index:0}
+.quick a > *{position:relative;z-index:1}
+.quick a:hover{color:var(--navy)}
+.quick a:hover::before{transform:none}
+.quick a svg{width:30px;height:30px;transition:transform .35s var(--ease)}
+.quick a:hover svg{transform:translateX(6px) rotate(-45deg)}
+
+/* ============ STATS ============ */
+.stats{background:var(--cream);padding:140px 0 120px;position:relative;overflow:hidden}
+.stats .head{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:80px;align-items:end;margin-bottom:80px}
+.stats .display{font-size:150px}
+.stats .head p{font-size:20px;line-height:1.65;color:var(--ink)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stat{background:#fff;border-radius:var(--r-lg);padding:44px 44px 40px;position:relative;overflow:hidden;transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+.stat::before{content:"";position:absolute;left:0;top:0;height:6px;width:100%;background:var(--accent,var(--navy));transform:scaleX(.18);transform-origin:left;transition:transform .5s var(--ease)}
+.stat:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.stat:hover::before{transform:scaleX(1)}
+.stat .num{font-family:var(--display);font-weight:900;font-size:128px;line-height:.9;color:var(--navy)}
+.stat .lbl{margin-top:16px;font-size:15px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.stat .lbl b{display:block;font-size:19px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600;margin-bottom:6px}
+
+/* ============ AUDIENCE ROUTER (Lincoln "My next steps") ============ */
+.router{background:var(--cream);padding:40px 0 160px;position:relative}
+.router .display.huge{font-size:260px;color:#fff;line-height:.8;position:absolute;left:0;top:-30px;opacity:.9;pointer-events:none;-webkit-text-stroke:0}
+.router .grid{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(7,130px);gap:28px;padding-top:230px}
+.tile{position:relative;border-radius:var(--r-lg);overflow:hidden;color:#fff;background:var(--c);isolation:isolate;display:block}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease), filter .5s}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 0%,transparent) 25%, color-mix(in srgb,var(--c) 92%,transparent) 78%);transition:opacity .5s}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);opacity:0;mix-blend-mode:multiply;transition:opacity .5s var(--ease)}
+.tile .circle-arrow{position:absolute;top:28px;left:28px;color:#fff;border-color:rgba(255,255,255,.85)}
+.tile h3{position:absolute;left:36px;right:36px;bottom:30px;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:64px;line-height:.86;transition:transform .45s var(--ease)}
+.tile p{position:absolute;left:36px;right:36px;bottom:30px;font-size:16px;font-weight:500;opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease), transform .45s var(--ease)}
+.tile:hover img{transform:scale(1.08)}
+.tile:hover::after{opacity:.35}
+.tile:hover h3{transform:translateY(-46px)}
+.tile:hover p{opacity:1;transform:none}
+.tile:hover .circle-arrow{background:#fff;color:var(--c);transform:rotate(-45deg)}
+.tile--dark-text{color:var(--navy)}
+.tile--dark-text .circle-arrow{color:var(--navy);border-color:var(--navy)}
+.tile--dark-text:hover .circle-arrow{background:var(--navy);color:var(--gold)}
+.t1{grid-column:1;grid-row:1 / span 4}
+.t1 h3{font-size:96px}
+.t6{grid-column:1;grid-row:5 / span 3}
+.t2{grid-column:2;grid-row:1 / span 3}
+.t4{grid-column:2;grid-row:4 / span 4}
+.t3{grid-column:3;grid-row:1 / span 4;transform:translateY(-90px)}
+.t5{grid-column:3;grid-row:5 / span 3;transform:translateY(-90px)}
+.tile h3{overflow-wrap:break-word}
+.router .actions{display:flex;justify-content:center;gap:16px;margin-top:72px}
+.scribble{position:absolute;pointer-events:none}
+
+/* ============ STORIES CAROUSEL (Lincoln feature card) ============ */
+.stories{position:relative;padding:140px 0;background:var(--navy-900) url("https://www.augustana.edu/files/styles/homepage_mobile_slideshow/public/2026-10/Homepage_Old_Main_0.jpg?itok=ovx0Qizn") center/cover;}
+.stories::before{content:"";position:absolute;inset:0;background:rgba(0,27,52,.55)}
+.story-shell{position:relative;background:#fff;border-radius:var(--r-xl);padding:72px 80px;box-shadow:var(--shadow-lg);max-width:1380px;margin:0 auto;overflow:hidden}
+.story-viewport{overflow:hidden;border-radius:var(--r-lg)}
+.story-track{display:flex;transition:transform .7s var(--ease)}
+.story{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 500px;padding:4px;gap:80px;align-items:center}
+.story .display{font-size:96px;margin:22px 0 28px}
+.story blockquote{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.35;color:var(--navy);margin-bottom:22px}
+.story .who{font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:14px;color:var(--muted);margin-bottom:36px}
+.story figure{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1/1;position:relative}
+.story figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.story figure:hover img{transform:scale(1.05)}
+.story figure::after{content:"";position:absolute;right:-30px;bottom:-30px;width:160px;height:160px;background:var(--gold);border-radius:50%;z-index:-1}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid rgba(255,255,255,.7);background:rgba(0,27,52,.25);backdrop-filter:blur(6px);transition:background .3s, transform .3s var(--ease), color .3s, border-color .3s;z-index:2}
+.car-btn svg{width:26px;height:26px}
+.car-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:translateY(-50%) scale(1.08)}
+.car-prev{left:0}.car-next{right:0}
+.dots{position:relative;display:flex;gap:10px;justify-content:center;margin-top:36px}
+.dots button{width:12px;height:12px;border-radius:999px;background:rgba(255,255,255,.5);transition:width .35s var(--ease), background .3s}
+.dots button.on{width:40px;background:var(--gold)}
+.dots button:hover{background:#fff}
+
+/* ============ NEWS ============ */
+.section{padding:140px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.sec-head .display{font-size:150px}
+.news-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.news-card{display:flex;flex-direction:column;background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 0 0 1px #E3EAF2;transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+.news-card figure{overflow:hidden;aspect-ratio:16/10}
+.news-card figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.news-card .body{padding:30px 32px 34px;display:flex;flex-direction:column;gap:14px;flex:1}
+.news-card h3{font-size:24px;line-height:1.3;color:var(--navy);font-weight:700}
+.news-card h3 span{background-image:linear-gradient(var(--gold),var(--gold));background-size:0 40%;background-position:0 88%;background-repeat:no-repeat;transition:background-size .45s var(--ease)}
+.news-card p{font-size:16px;color:var(--muted);line-height:1.6}
+.news-card .more{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--blue)}
+.news-card .more svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.news-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.news-card:hover figure img{transform:scale(1.07)}
+.news-card:hover h3 span{background-size:100% 40%}
+.news-card:hover .more svg{transform:translateX(6px)}
+.news-card.feature figure{aspect-ratio:16/9}
+.news-card.feature h3{font-size:34px}
+.news-list{display:grid;grid-template-rows:repeat(3,1fr);gap:20px}
+.news-row{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 1px #E3EAF2;overflow:hidden;transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+.news-row figure{height:100%;overflow:hidden}
+.news-row figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.news-row .body{padding:22px 28px 22px 0}
+.news-row h3{font-size:21px;line-height:1.35;color:var(--navy);margin-bottom:8px}
+.news-row p{font-size:15px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-row:hover{transform:translateX(8px);box-shadow:var(--shadow)}
+.news-row:hover figure img{transform:scale(1.08)}
+
+/* ============ EVENTS (Lincoln list) ============ */
+.events{background:var(--sky-50);position:relative;overflow:hidden}
+.chips{display:flex;gap:12px;margin-bottom:40px}
+.chip{padding:12px 24px;border-radius:var(--r-sm);background:#fff;color:var(--navy);font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px #C9D7E6;transition:background .25s, color .25s, box-shadow .25s, transform .25s}
+.chip:hover{box-shadow:inset 0 0 0 2px var(--navy);transform:translateY(-2px)}
+.chip.on{background:var(--blue);color:#fff;box-shadow:none}
+.event{display:grid;grid-template-columns:140px minmax(0,1fr) 340px 360px;gap:40px;align-items:center;background:#fff;border-radius:var(--r-lg);padding:30px 36px;margin-bottom:18px;position:relative;overflow:hidden;transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+.event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease)}
+.event:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.event:hover::before{transform:scaleY(1)}
+.event .cat{width:132px;height:120px;border-radius:var(--r-lg);display:grid;place-items:center;text-align:center;background:var(--accent-bg);color:var(--navy);font-family:var(--display);font-weight:900;font-size:24px;line-height:.95;text-transform:uppercase;padding:10px;overflow-wrap:break-word;transition:transform .4s var(--ease)}
+.event:hover .cat{transform:rotate(-4deg) scale(1.04)}
+.event h3{font-size:30px;line-height:1.2;font-weight:700;color:var(--navy)}
+.event .desc{font-size:15px;color:var(--muted);line-height:1.55}
+.event .side{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.event .date{background:var(--accent-bg);color:var(--navy);text-align:center;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:9px;border-radius:6px}
+.event .btns{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
+.event .btns .btn{justify-content:center;padding:13px 16px;font-size:15px}
+.center{display:flex;justify-content:center;margin-top:44px}
+
+/* ============ BLOGUSTANA ============ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.blog{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;isolation:isolate}
+.blog img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s var(--ease)}
+.blog::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,43,80,0) 35%,rgba(0,43,80,.92) 85%);transition:background .5s}
+.blog .eyebrow{align-self:flex-start;background:var(--gold);margin-bottom:18px}
+.blog h3{font-size:32px;line-height:1.2;font-weight:700;margin-bottom:14px}
+.blog .meta{font-size:14px;opacity:.85;display:flex;gap:12px;align-items:center}
+.blog .meta i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.blog .read{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--gold);max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease), opacity .35s, margin .45s}
+.blog .read svg{width:18px;height:18px}
+.blog:hover img{transform:scale(1.08) rotate(.6deg)}
+.blog:hover::before{background:linear-gradient(180deg,rgba(0,43,80,.15) 20%,rgba(0,43,80,.96) 80%)}
+.blog:hover .read{max-height:30px;opacity:1;margin-top:18px}
+
+/* ============ CTA BAND ============ */
+.cta{background:var(--gold);position:relative;overflow:hidden;padding:120px 0}
+.cta .container{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+.cta .display{font-size:170px}
+.cta p{font-size:21px;color:var(--navy);max-width:640px;margin-top:24px;font-weight:500}
+.cta .btns{display:flex;flex-direction:column;gap:16px;min-width:360px}
+.cta .btn{justify-content:space-between;font-size:18px;padding:22px 30px}
+
+/* ============ FOOTER ============ */
+footer{background:var(--navy);color:#fff;overflow-x:clip}
+.f-top{display:grid;grid-template-columns:1fr 520px}
+.f-social{display:flex;align-items:center;gap:30px;padding:36px 0}
+.f-social strong{font-size:20px}
+.f-social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:background .3s, color .3s, transform .3s var(--ease)}
+.f-social a svg{width:22px;height:22px}
+.f-social a:hover{background:var(--gold);color:var(--navy);transform:translateY(-4px)}
+.f-contact{margin-right:calc((100vw - min(var(--container), 100vw - 96px)) / -2);background:var(--sky);color:var(--navy);display:flex;align-items:center;gap:18px;padding:0 48px;font-size:22px;font-weight:700;transition:background .3s}
+.f-contact .circle-arrow{border-color:var(--navy)}
+.f-contact:hover{background:var(--gold)}
+.f-contact:hover .circle-arrow{background:var(--navy);color:var(--gold);transform:rotate(-45deg)}
+.f-band{background:var(--navy-900)}
+.f-main{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:60px;padding:90px 0 70px}
+.f-main h4{font-size:14px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.f-main li{list-style:none;margin-bottom:12px}
+.f-main a{color:rgba(255,255,255,.85);font-size:15px;transition:color .2s, padding .3s var(--ease)}
+.f-main a:hover{color:#fff;padding-left:6px}
+.f-logo{filter:brightness(0) invert(1);height:84px;width:auto;margin-bottom:28px}
+.f-addr{font-size:16px;line-height:1.8;color:rgba(255,255,255,.85)}
+.f-addr a{color:#fff;font-weight:700}
+.f-btns{display:flex;gap:12px;margin-top:32px}
+.f-btns .btn{padding:13px 22px;font-size:15px}
+.f-bottom{border-top:1px solid rgba(255,255,255,.12);padding:26px 0;font-size:14px;color:rgba(255,255,255,.7);display:flex;justify-content:space-between}
+
+/* motion safety */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- reusable icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.5 1 5.3 3 1.8-2 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+</svg>
+
+<!-- ================= UTILITY BAR ================= -->
+<div class="utility">
+  <div class="container">
+    <nav aria-label="Audience">
+      <a href="#">Prospective Students</a><a href="#">Parents</a><a href="#">Alumni &amp; Friends</a><a href="#">Faculty &amp; Staff</a><a href="#">Current Students</a><a href="#">Trinity Students</a><a href="#">New Students (Spring 2027)</a>
+    </nav>
+    <a class="give" href="#"><svg width="14" height="14"><use href="#heart"/></svg>Give to Augustana</a>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="main" id="hdr">
+  <div class="container">
+    <a class="logo" href="#" aria-label="Augustana College home"><img src="https://www.augustana.edu/themes/custom/augustana_theme/imgs/augustana-stacked.png" alt="Augustana College"></a>
+    <ul class="primary">
+      <li><a href="#">About <svg><use href="#chev"/></svg></a>
+        <div class="mega"><div class="container">
+          <div><h4>In this section</h4><div class="in-section">
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>At a glance</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>News</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Rankings and recognition</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Events</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Office of the President</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Mission</a>
+          </div></div>
+          <div><h4>Other links</h4><div class="other">
+            <a href="#">Offices and services</a><a href="#">Campus map</a><a href="#">Virtual tour</a><a href="#">Quad Cities</a><a href="#">Blogustana</a><a href="#">Employment opportunities</a>
+          </div></div>
+          <a class="promo" href="#"><img src="https://www.augustana.edu/files/2024-01/1-Augustana_Possible_homepage.jpg" alt=""><span>Explore our<br>campus virtually</span></a>
+        </div></div>
+      </li>
+      <li><a href="#">Academics <svg><use href="#chev"/></svg></a>
+        <div class="mega"><div class="container">
+          <div><h4>In this section</h4><div class="in-section">
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Majors, minors &amp; areas of study</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Study away</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Catalog</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Library</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Academic centers</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Academic Resource Collective</a>
+          </div></div>
+          <div><h4>Other links</h4><div class="other">
+            <a href="#">Registrar</a><a href="#">Academic calendar</a><a href="#">Faculty-staff directory</a><a href="#">Disability &amp; Access Resources</a>
+          </div></div>
+          <a class="promo" href="#"><img src="https://www.augustana.edu/files/2024-01/2-Find_Your_Major_homepage.JPG" alt=""><span>Find your<br>major</span></a>
+        </div></div>
+      </li>
+      <li><a href="#">Admissions <svg><use href="#chev"/></svg></a>
+        <div class="mega"><div class="container">
+          <div><h4>In this section</h4><div class="in-section">
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Apply</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Visit</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Scholarships</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Financial aid</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Transfer</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Graduate students</a>
+          </div></div>
+          <div><h4>Other links</h4><div class="other">
+            <a href="#">Request information</a><a href="#">Estimating net price</a><a href="#">Our campus in photos</a><a href="#">Tuition deposit</a><a href="#">Virtual visit</a>
+          </div></div>
+          <a class="promo" href="#"><img src="https://www.augustana.edu/files/2024-01/3-For_Transfers_homepage.JPG" alt=""><span>Transfer to<br>Augustana</span></a>
+        </div></div>
+      </li>
+      <li><a href="#">Arts</a></li>
+      <li><a href="#">Athletics</a></li>
+      <li><a href="#">Campus Life <svg><use href="#chev"/></svg></a>
+        <div class="mega"><div class="container">
+          <div><h4>In this section</h4><div class="in-section">
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Residential Life</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Dining</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Groups and activities</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Campus Ministries</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>International students</a>
+            <a href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Student support</a>
+          </div></div>
+          <div><h4>Other links</h4><div class="other">
+            <a href="#">Counseling services</a><a href="#">Campus recreation</a><a href="#">Culture and connection</a><a href="#">Public Safety</a><a href="#">Dean of Students</a>
+          </div></div>
+          <a class="promo" href="#"><img src="https://www.augustana.edu/files/2026-12/students_kayakingWEB.jpeg" alt=""><span>Life on the<br>Mississippi</span></a>
+        </div></div>
+      </li>
+      <li><a href="#">Career Paths</a></li>
+    </ul>
+    <div class="header-cta">
+      <a class="btn btn--gold" href="#">Apply</a>
+      <a class="search-btn" href="#"><svg><use href="#search"/></svg>Majors</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Find your major">
+  <video id="heroVid" autoplay muted loop playsinline poster="https://www.augustana.edu/files/styles/homepage_mobile_slideshow/public/2026-10/Homepage_Old_Main_0.jpg?itok=ovx0Qizn">
+    <source src="https://www.augustana.edu/files/2026-10/Homepage_Video_2026_0.mp4" type="video/mp4">
+  </video>
+  <button class="pause" id="pauseBtn" aria-pressed="false"><svg id="pIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span></button>
+  <div class="container">
+    <div class="search-card">
+      <h1 class="display">Find your<br><em>major</em></h1>
+      <form onsubmit="return false">
+        <label class="search-field"><span class="sr" hidden>Search majors</span><svg><use href="#search"/></svg><input type="search" placeholder="I want to study…" aria-label="I want to study"></label>
+        <button class="btn btn--navy btn--block btn--fill">Search <svg><use href="#arrow"/></svg></button>
+      </form>
+      <a class="browse" href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Browse 100 majors and areas of study</a>
+    </div>
+    <div class="hero-promos">
+      <a class="promo-card" href="#">
+        <span class="k">For transfer students</span>
+        <h3>Transfer to Augustana</h3>
+        <span class="row">Make your next move <span class="circle-arrow"><svg><use href="#arrow"/></svg></span></span>
+      </a>
+      <a class="promo-card promo-card--gold" href="#">
+        <span class="k">Supporting your goals</span>
+        <h3>Meet your Success Team</h3>
+        <span class="row">About Success Teams <span class="circle-arrow"><svg><use href="#arrow"/></svg></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<nav class="quick" aria-label="Quick actions">
+  <div class="container">
+    <a href="#"><span>Apply</span><svg><use href="#arrow"/></svg></a>
+    <a href="#"><span>Visit</span><svg><use href="#arrow"/></svg></a>
+    <a href="#"><span>Get info</span><svg><use href="#arrow"/></svg></a>
+    <a href="#"><span>Deposit</span><svg><use href="#arrow"/></svg></a>
+  </div>
+</nav>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <svg class="scribble" style="right:-40px;top:40px" width="300" height="260" viewBox="0 0 300 260" fill="none" aria-hidden="true"><path d="M20 200c40-120 120-170 190-150 60 18 40 90-10 90s-60-70 10-110c40-22 70-16 80-10" stroke="#0067B9" stroke-width="14" stroke-linecap="round"/><circle cx="250" cy="215" r="26" fill="#FFDD00"/></svg>
+  <div class="container">
+    <div class="head">
+      <h2 class="display">This is what<br>you’ll find at<br>Augustana</h2>
+      <p>Ranked in the top tier of U.S. News, Augustana College offers 100 majors and areas of study. The campus is along the Mississippi River in Rock Island, Ill.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat" style="--accent:var(--navy)"><div class="num">Top 100</div><div class="lbl"><b>Best national liberal arts colleges</b>U.S. News</div></div>
+      <div class="stat" style="--accent:var(--blue)"><div class="num">95%</div><div class="lbl"><b>Employed or in graduate school</b>Within six months (2025)</div></div>
+      <div class="stat" style="--accent:var(--gold)"><div class="num">100%</div><div class="lbl"><b>Financial need met</b>About Augustana Possible</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUDIENCE ROUTER ================= -->
+<section class="router" aria-labelledby="router-h">
+  <div class="container" style="position:relative">
+    <h2 class="display huge" id="router-h" aria-label="Your next step">Your next<br>step</h2>
+    <div class="grid">
+      <a class="tile t1" href="#" style="--c:var(--navy)"><img src="https://www.augustana.edu/files/2024-01/2-Find_Your_Major_homepage.JPG" alt=""><span class="circle-arrow"><svg><use href="#arrow"/></svg></span><h3>Prospective<br>students</h3><p>100 majors and areas of study, and a team built around your goals.</p></a>
+      <a class="tile t2" href="#" style="--c:var(--blue)"><img src="https://www.augustana.edu/files/2024-01/3-For_Transfers_homepage.JPG" alt=""><span class="circle-arrow"><svg><use href="#arrow"/></svg></span><h3>Transfer<br>students</h3><p>Bring your credits and keep moving.</p></a>
+      <a class="tile t3" href="#" style="--c:var(--purple)"><img src="https://www.augustana.edu/files/2024-01/1-Augustana_Possible_homepage.jpg" alt=""><span class="circle-arrow"><svg><use href="#arrow"/></svg></span><h3>Augustana<br>Possible</h3><p>100% of financial need met.</p></a>
+      <a class="tile t4" href="#" style="--c:var(--slate)"><img src="https://www.augustana.edu/files/2026-11/FIRSTStudyAway.jpg" alt=""><span class="circle-arrow"><svg><use href="#arrow"/></svg></span><h3>Study<br>away</h3><p>Conferences, research trips and study abroad.</p></a>
+      <a class="tile t5" href="#" style="--c:#0A5A9C"><img src="https://www.augustana.edu/files/2026-12/Harvard_conference.jpg" alt=""><span class="circle-arrow"><svg><use href="#arrow"/></svg></span><h3>Career<br>paths</h3><p>95% employed or in grad school within six months.</p></a>
+      <a class="tile t6 tile--dark-text" href="#" style="--c:var(--gold)"><img src="https://www.augustana.edu/files/2026-12/students_kayakingWEB.jpeg" alt=""><span class="circle-arrow"><svg><use href="#arrow"/></svg></span><h3>Campus<br>life</h3><p>On the Mississippi in Rock Island, Ill.</p></a>
+    </div>
+    <div class="actions">
+      <a class="btn btn--navy btn--fill" href="#">Request information <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn--ghost" href="#">Plan a visit <svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <svg class="scribble" style="right:60px;bottom:30px" width="220" height="120" viewBox="0 0 220 120" fill="none" aria-hidden="true"><path d="M10 100c30-40 50-60 70-20s40 30 60-10 50-50 70-30" stroke="#865E9C" stroke-width="12" stroke-linecap="round"/><path d="M170 30l30-14-6 32" stroke="#0067B9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</section>
+
+<!-- ================= STORIES CAROUSEL ================= -->
+<section class="stories" aria-label="Student stories">
+  <div class="container" style="position:relative">
+    <button class="car-btn car-prev" aria-label="Previous story"><svg><use href="#left"/></svg></button>
+    <button class="car-btn car-next" aria-label="Next story"><svg><use href="#right"/></svg></button>
+    <div class="story-shell">
+      <div class="story-viewport"><div class="story-track" id="track">
+        <article class="story">
+          <div>
+            <span class="eyebrow">More than I imagined</span>
+            <h2 class="display">Ximena<br>Torres-Cantú</h2>
+            <blockquote>“I love the academics here at Augustana!”</blockquote>
+            <a class="btn btn--navy btn--fill" href="#">Read more <svg><use href="#arrow"/></svg></a>
+          </div>
+          <figure><img src="https://www.augustana.edu/files/alumni/Torres-Cantu%CC%81_Ximena_web1.jpg" alt="Ximena Torres-Cantú"></figure>
+        </article>
+        <article class="story">
+          <div>
+            <span class="eyebrow">More than I imagined</span>
+            <h2 class="display">Paige<br>Hoffman</h2>
+            <blockquote>“I have really enjoyed being surrounded by so many inspiring individuals.”</blockquote>
+            <a class="btn btn--navy btn--fill" href="#">Read more <svg><use href="#arrow"/></svg></a>
+          </div>
+          <figure><img src="https://www.augustana.edu/files/alumni/Hoffman_Paige_Web.jpg" alt="Paige Hoffman"></figure>
+        </article>
+        <article class="story">
+          <div>
+            <span class="eyebrow">More than I imagined</span>
+            <h2 class="display">Luke<br>Dalzell</h2>
+            <blockquote>“I was surprised by how easy it was to make friends and connections that changed my life.”</blockquote>
+            <a class="btn btn--navy btn--fill" href="#">Read more <svg><use href="#arrow"/></svg></a>
+          </div>
+          <figure><img src="https://www.augustana.edu/files/alumni/Dalzell_Luke_Web.jpg" alt="Luke Dalzell"></figure>
+        </article>
+      </div></div>
+    </div>
+    <div class="dots" id="dots"><button class="on" aria-label="Story 1"></button><button aria-label="Story 2"></button><button aria-label="Story 3"></button></div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="section" aria-labelledby="news-h">
+  <div class="container">
+    <div class="sec-head"><h2 class="display" id="news-h">News</h2><a class="btn btn--ghost" href="#">See all news <svg><use href="#arrow"/></svg></a></div>
+    <div class="news-grid">
+      <a class="news-card feature" href="#">
+        <figure><img src="https://www.augustana.edu/files/2026-12/students_kayakingWEB.jpeg" alt="Students in kayak"></figure>
+        <div class="body"><span class="eyebrow">Research</span><h3><span>Augustana student researchers discover endangered wildlife in Southwest Rock Island wetlands</span></h3><p>Just six months into a five-year study of the Southwest Rock Island wetlands, student researchers have documented a surprising variety of wildlife, including threatened and endangered bird species and three at-risk bat species.</p><span class="more">Read story <svg><use href="#arrow"/></svg></span></div>
+      </a>
+      <div class="news-list">
+        <a class="news-row" href="#"><figure><img src="https://www.augustana.edu/files/2026-12/Harvard_conference.jpg" alt="Students at Harvard conference"></figure><div class="body"><h3>Augustana student works to bring others with her to Harvard conference</h3><p>Fatima Zahra Hamdoune '28 and eight classmates attended the Harvard Undergraduate Women in Business Intercollegiate Business Convention.</p></div></a>
+        <a class="news-row" href="#"><figure><img src="https://www.augustana.edu/files/2026-12/Yousuf_George_thumb.jpg" alt="C. Yousuf George"></figure><div class="body"><h3>Augustana College names C. Yousuf George next provost</h3><p>Dr. George will serve as provost and vice president of academic affairs, effective July 2027.</p></div></a>
+        <a class="news-row" href="#"><figure><img src="https://www.augustana.edu/files/2026-12/Hanssen1_RT_thumb_0.jpg" alt="Dr. Janina Ehrlich and Tiffany Hanssen ’91"></figure><div class="body"><h3>A homecoming rooted in curiosity</h3><p>For Tiffany Hanssen ’91, returning for The River Readings series was about looking ahead, toward the students now sitting where she once sat.</p></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="section events" aria-labelledby="ev-h">
+  <svg class="scribble" style="left:-30px;top:60px" width="260" height="200" viewBox="0 0 260 200" fill="none" aria-hidden="true"><path d="M20 160c20-80 80-120 140-100s40 90-20 80-30-90 60-110" stroke="#FFDD00" stroke-width="16" stroke-linecap="round"/></svg>
+  <div class="container">
+    <div class="sec-head"><h2 class="display" id="ev-h">Events</h2><a class="btn btn--ghost" href="#">See all events <svg><use href="#arrow"/></svg></a></div>
+    <div class="chips" role="tablist">
+      <button class="chip on">View all</button><button class="chip">Arts</button><button class="chip">Athletics</button><button class="chip">Admissions</button><button class="chip">Lectures</button>
+    </div>
+    <article class="event" style="--accent:var(--purple);--accent-bg:#EDE4F2">
+      <div class="cat">Visual<br>culture</div>
+      <div><h3>‘Method and Muse: Collaborations of Science and Art’ exhibit opening</h3></div>
+      <p class="desc">A collaborative exhibit by the Center for Visual Culture and academic departments across campus, exploring the intersection of art and science.</p>
+      <div class="side"><span class="date">Monday, January 11, 2027 • 7:00 AM</span><div class="btns"><a class="btn btn--ghost" href="#">Details</a><a class="btn btn--navy" href="#">Add to calendar <svg><use href="#arrow"/></svg></a></div></div>
+    </article>
+    <article class="event" style="--accent:var(--blue);--accent-bg:#DDEBF8">
+      <div class="cat">Women’s<br>basketball</div>
+      <div><h3>Women's Basketball vs. North Central</h3></div>
+      <p class="desc">The women's basketball team plays North Central. See the 2027 Women's Basketball schedule.</p>
+      <div class="side"><span class="date">Wednesday, January 13, 2027 • 7:00 PM</span><div class="btns"><a class="btn btn--ghost" href="#">Details</a><a class="btn btn--navy" href="#">Add to calendar <svg><use href="#arrow"/></svg></a></div></div>
+    </article>
+    <article class="event" style="--accent:var(--gold);--accent-bg:#FFF4B3">
+      <div class="cat">Women’s<br>basketball</div>
+      <div><h3>Women's Basketball vs. Carroll</h3></div>
+      <p class="desc">The women's basketball team plays Carroll. See the 2027 Women's Basketball schedule.</p>
+      <div class="side"><span class="date">Saturday, January 16, 2027 • 2:00 PM</span><div class="btns"><a class="btn btn--ghost" href="#">Details</a><a class="btn btn--navy" href="#">Add to calendar <svg><use href="#arrow"/></svg></a></div></div>
+    </article>
+    <div class="center"><a class="btn btn--navy btn--fill" href="#">View more events <svg><use href="#arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= BLOGUSTANA ================= -->
+<section class="section" aria-labelledby="blog-h">
+  <div class="container">
+    <div class="sec-head"><h2 class="display" id="blog-h">Blogustana</h2><a class="btn btn--ghost" href="#">See all posts <svg><use href="#arrow"/></svg></a></div>
+    <div class="blog-grid">
+      <a class="blog" href="#"><img src="https://www.augustana.edu/files/2026-01/ASD_Web.jpg" alt=""><span class="eyebrow">Admissions</span><h3>Why you should attend an Academic Scholarship Day</h3><span class="meta">Augustana College <i></i> December 11, 2026</span><span class="read">Read post <svg><use href="#arrow"/></svg></span></a>
+      <a class="blog" href="#"><img src="https://www.augustana.edu/files/2026-10/emilyp-header.jpg" alt=""><span class="eyebrow">Research</span><h3>A summer in the field with the Upper Mississippi Center</h3><span class="meta">Emily Pearson <i></i> October 21, 2026</span><span class="read">Read post <svg><use href="#arrow"/></svg></span></a>
+      <a class="blog" href="#"><img src="https://www.augustana.edu/files/2026-10/Stanford1.jpg" alt=""><span class="eyebrow">Career paths</span><h3>Bringing Augustana to Silicon Valley</h3><span class="meta">Summer Pandey <i></i> October 2, 2026</span><span class="read">Read post <svg><use href="#arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" aria-labelledby="cta-h">
+  <svg class="scribble" style="right:420px;top:-30px" width="240" height="200" viewBox="0 0 240 200" fill="none" aria-hidden="true"><path d="M20 40c60 0 90 30 80 70s-60 40-50 0 90-60 170-20" stroke="#00437B" stroke-width="12" stroke-linecap="round"/></svg>
+  <div class="container">
+    <div>
+      <h2 class="display" id="cta-h">More than<br>you imagined</h2>
+      <p>Top-tier liberal arts on the Mississippi River in Rock Island, Ill. Start with a visit or ask us anything.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--navy" href="#">Apply now <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn--navy" href="#">Plan a visit <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn--ghost" href="#">Request information <svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container f-top">
+    <div class="f-social"><strong>Connect with us:</strong>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.9.2-1.4 1.6-1.4H17V1.2C16.7 1.1 15.6 1 14.4 1 11.8 1 10 2.6 10 5.5V8H7v3.6h3V23h4V11.6h3l.5-3.6H14z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c.3 2.4 1.8 4 4.2 4.2v3.3c-1.5 0-2.9-.4-4.2-1.2v6.6A6.1 6.1 0 1 1 9.9 9v3.4a2.8 2.8 0 1 0 2.8 2.8V2H16z"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.8 15.1V8.9l5.7 3.1-5.7 3.1z"/></svg></a>
+    </div>
+    <a class="f-contact" href="#"><span class="circle-arrow"><svg><use href="#arrow"/></svg></span>Contact us</a>
+  </div>
+  <div class="f-band">
+    <div class="container">
+      <div class="f-main">
+        <div>
+          <img class="f-logo" src="https://www.augustana.edu/themes/custom/augustana_theme/imgs/augustana-stacked.png" alt="Augustana College">
+          <p class="f-addr">639 38th Street<br>Rock Island, Ill., 61201 · <a href="#">Map</a><br><a href="tel:8007988100">800-798-8100</a> · <a href="tel:3097947000">309-794-7000</a></p>
+          <div class="f-btns"><a class="btn btn--gold" href="#">Visit</a><a class="btn btn--gold" href="#">Apply</a><a class="btn btn--gold" href="#">Get info</a></div>
+        </div>
+        <div><h4>Quick links</h4><ul>
+          <li><a href="#">Contact</a></li><li><a href="#">Academic calendar</a></li><li><a href="#">Blogustana</a></li><li><a href="#">Bookstore</a></li><li><a href="#">Employment</a></li><li><a href="#">Graduate program</a></li><li><a href="#">Library</a></li><li><a href="#">Magazine</a></li>
+        </ul></div>
+        <div><h4>Policies</h4><ul>
+          <li><a href="#">Complaint policy</a></li><li><a href="#">Disability &amp; Access Resources</a></li><li><a href="#">Housing insecurity resources</a></li><li><a href="#">Non-discrimination</a></li><li><a href="#">Privacy</a></li><li><a href="#">Title IX</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Maps and directions</a></li>
+        </ul></div>
+        <div><h4>Locations &amp; facilities</h4><ul>
+          <li><a href="#">Building directory</a></li><li><a href="#">Augustana Center for Visual Culture</a></li><li><a href="#">Brunner Theatre Center</a></li><li><a href="#">Fryxell Geology Museum</a></li><li><a href="#">John Deere Planetarium</a></li><li><a href="#">Thomas Tredway Library</a></li><li><a href="#">Ticket Office</a></li><li><a href="#">Trinity College of Nursing &amp; Health Sciences</a></li>
+        </ul></div>
+      </div>
+      <div class="f-bottom"><span>© 2026 Augustana College. All rights reserved.</span><span>Redesign concept · Home page</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// sticky header shrink
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>60),{passive:true});
+// hero video pause
+const v=document.getElementById('heroVid'),pb=document.getElementById('pauseBtn');
+pb.addEventListener('click',()=>{const p=!v.paused; p?v.pause():v.play(); pb.setAttribute('aria-pressed',p); pb.querySelector('span').textContent=p?'Play':'Pause'; document.getElementById('pIcon').innerHTML=p?'<path d="M7 5v14l12-7z"/>':'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();}
+// stories carousel
+const track=document.getElementById('track'),dots=[...document.querySelectorAll('#dots button')];let i=0;
+const go=n=>{i=(n+dots.length)%dots.length;track.style.transform=`translateX(-${i*100}%)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i));};
+document.querySelector('.car-prev').onclick=()=>go(i-1);
+document.querySelector('.car-next').onclick=()=>go(i+1);
+dots.forEach((d,k)=>d.onclick=()=>go(k));
+// event chips
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
+</script>
+</body>
+</html>
